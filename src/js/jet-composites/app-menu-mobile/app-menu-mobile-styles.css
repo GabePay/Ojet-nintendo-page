@@ -1,0 +1,22 @@
+/* This file is where css selectors for the component go.
+   There will be hard coded properties and properties controlled by variables, for example
+
+   app-menu-mobile .app-menu-mobile-value-text {
+   color: var(--app-menu-mobile-value-text-color);
+   display: inline-block;
+	 }
+*/
+
+app-menu-mobile:not(.oj-complete){
+  visibility: hidden;
+}
+
+app-menu-mobile{
+	min-height: 50px;
+	width: 50px;
+}
+
+app-menu-mobile[hidden]
+{
+  display: none;
+}

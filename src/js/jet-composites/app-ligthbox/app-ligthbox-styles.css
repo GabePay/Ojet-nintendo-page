@@ -1,0 +1,112 @@
+app-ligthbox:not(.oj-complete) {
+  visibility: hidden;
+}
+
+app-ligthbox {
+  min-height: auto;
+  width: auto;
+}
+
+app-ligthbox[hidden] {
+  display: none;
+}
+
+
+.modal-content {
+  position: relative;
+  background-color: #fefefe;
+  margin: auto;
+  padding: 0;
+  width: 90%;
+  max-width: 1200px;
+}
+
+
+.mySlides {
+  display: none;
+}
+
+
+.prev,
+.next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 16px;
+  margin-top: -50px;
+  color: white;
+  font-weight: bold;
+  transition: 0.6s ease;
+  user-select: none;
+  border: none;
+}
+
+.prev:hover,
+.next:hover {
+  transform: scale(1.4);
+  font-size: 30px;
+  opacity: 100%;
+}
+
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.prev {
+  left: 0;
+  border-radius: 0 3px 3px 0;
+}
+
+
+.demo {
+  opacity: 0.5;
+  transition: border 0.3s, opacity 0.3s;
+  border: 2px solid transparent;
+}
+
+.demo.active {
+  opacity: 1;
+  border-bottom: 2px solid red;
+}
+
+
+.ocultar-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ocultar-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+
+.carousel-arrow {
+  position: absolute;
+  top: 57%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background-color: rgba(0, 0, 0, 0.4);
+  border: none;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  height: 80%;
+  width: 3rem;
+  border-radius: 10%;
+  cursor: pointer;
+}
+
+.carousel-arrow:hover {
+  font-size: large;
+  font-weight: 900;
+  background-color: rgba(0, 0, 0, 0.822);
+}
+
+.carousel-arrow.left {
+  left: 0.25rem;
+}
+
+.carousel-arrow.right {
+  right: 0.25rem;
+}

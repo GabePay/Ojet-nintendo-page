@@ -1,0 +1,72 @@
+<div class="modal-content mb-4">
+  <oj-bind-for-each data="[[slides]]">
+    <template slot-scope="$current">
+      <div class="mySlides" data-bind="style: { display: $current.index === currentSlideIndex() ? 'block' : 'none' }">
+
+        <!-- Imagen -->
+        <div data-bind="if: $current.data.type === 'img'">
+          <img data-bind="attr: { src: $current.data.imgWide, alt: $current.data.description }" class="rounded-4"
+            style="width: 100%;" />
+        </div>
+
+        <!-- Video -->
+        <div data-bind="if: $current.data.type === 'video'">
+          <video data-bind="attr: { src: $current.data.videoUrl, poster: $current.data.imgThumb }" class="rounded-4"
+            style="width: 100%;" controls muted preload="metadata"></video>
+        </div>
+
+      </div>
+    </template>
+  </oj-bind-for-each>
+
+  <!-- Controles -->
+  <a class="prev fs-4" on-click="[[plusSlides.bind($data, -1)]]">&#10094;</a>
+  <a class="next fs-4" on-click="[[plusSlides.bind($data, 1)]]">&#10095;</a>
+
+  <!-- Thumbnails -->
+  <div class="position-relative">
+    <button class="carousel-arrow left" on-click="[[scrollThumbnails.bind(null, 'left')]]">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-left-fill"
+        viewBox="0 0 16 16">
+        <path
+          d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z" />
+      </svg>
+    </button>
+
+    <div class="thumbnail-row overflow-auto d-flex flex-nowrap mt-2 ocultar-scrollbar" id="thumbnailContainer"
+      style="gap: 0.5rem;">
+      <oj-bind-for-each data="[[slides]]">
+        <template slot-scope="$current">
+          <div class="column position-relative">
+            <img data-bind="attr: { src: $current.data.imgThumb, alt: $current.data.description },
+                          css: { active: $current.index === currentSlideIndex() }" class="demo rounded-2"
+              style="cursor:pointer; width: 100px; flex-shrink: 0;"
+              on-click="[[currentSlide.bind($data, $current.index)]]" />
+
+            <div class="position-absolute top-50 start-50 translate-middle" style="pointer-events: none;"
+              data-bind="if: $current.data.type === 'video'">
+              <div class="d-flex justify-content-center align-items-center"
+                style="width: 32px; height: 32px; background-color: rgba(0, 0, 0, 0.6); border-radius: 50%;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                  class="bi bi-play-fill text-white" viewBox="0 0 16 16">
+                  <path
+                    d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </template>
+      </oj-bind-for-each>
+    </div>
+
+    <button class="carousel-arrow right" on-click="[[scrollThumbnails.bind(null, 'right')]]">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-right-fill"
+        viewBox="0 0 16 16">
+        <path
+          d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z" />
+      </svg>
+    </button>
+  </div>
+
+
+</div>

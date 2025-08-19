@@ -1,0 +1,59 @@
+<div class="position-relative">
+
+  <button class="carousel-control left rounded-3" data-bind="click: function() { scrollSlider(-1) }">
+    ‹
+  </button>
+
+
+  <div class="carousel d-flex overflow-auto" data-bind="attr: { id: 'cardSlider' }"
+    style="scroll-behavior: smooth; white-space: nowrap;">
+    <!-- Tarjetas -->
+
+    <!-- ko foreach: cards -->
+    <div class="card link-hred overflow-hidden me-3" style="width: 18rem; display: inline-block;">
+      <div class="card-img-wrapper">
+        <img data-bind="attr: { src: image, alt: title }" class="card-img-top img-hover" />
+      </div>
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title fs-6 mb-1" data-bind="text: title"></h5>
+        <span class="txt-sm-1 text-black" data-bind="text: date"></span><br>
+
+        <!-- ko if: typeof porcent !== 'undefined' && porcent -->
+        <span class="bg-red text-white txt-sm-1 px-1 rounded w-50">Sale ends: 9 days</span>
+        <!-- /ko -->
+
+
+
+        <!-- ko if: isDemo -->
+        <span class="bg-aqua txt-sm-1 rounded px-1 w-25 text-black">Free demo</span>
+        <!-- /ko -->
+
+        <p class="txt-sm fw-bold txt-gray-s my-2">
+
+          <span data-bind="text: $data.porcent ? $parent.getPriceDiscount(price, porcent) : price"></span>
+
+
+          <!-- ko if: discount -->
+          <span class="descuento">
+            <span class="text-decoration-line-through txt-sm-1" data-bind="text: price"></span>
+            <span class="bg-red txt-sm-1 text-white px-1 rounded-start-pill" data-bind="text: '%' + porcent"></span>
+          </span>
+          <!-- /ko -->
+        </p>
+
+        <div class="d-flex justify-content-between my-1">
+          <span class="txt-gray-s txt-sm">
+            <i class="bi bi-dpad-fill"></i>
+            <span data-bind="text: category"></span>
+          </span>
+          <span><i class="bi bi-heart txt-red"></i></span>
+        </div>
+      </div>
+    </div>
+    <!-- /ko -->
+  </div>
+
+  <button class="carousel-control right rounded-3" data-bind="click: function() { scrollSlider(1) }">
+    ›
+  </button>
+</div>

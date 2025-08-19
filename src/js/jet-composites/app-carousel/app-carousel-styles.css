@@ -1,0 +1,66 @@
+.carousel {
+  scroll-behavior: smooth;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 1rem;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 auto;
+}
+
+
+.card-img-wrapper {
+  overflow: hidden;
+}
+
+.img-hover {
+  transition: transform 0.4s ease;
+}
+
+.card:hover .img-hover {
+  transform: scale(1.1);
+}
+
+.carousel-control {
+  position: absolute;
+  top: 0%;
+  z-index: 10;
+  background-color: rgba(148, 148, 148, 0.479);
+  border: none;
+  font-size: 2rem;
+  width: 4rem;
+  height: 100%;
+  line-height: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: rgb(206, 206, 206);
+  font-size: 5rem;
+}
+
+.carousel-control:hover {
+  background-color: rgba(117, 117, 117, 0.8);
+  color: white;
+}
+
+.carousel-control.left {
+  left: -15px;
+}
+
+.carousel-control.right {
+  right: -15px;
+}
+
+.img-hover {
+  transition: transform 0.3s ease-in-out;
+}
+
+.card:hover .img-hover {
+  transform: scale(1.05);
+}

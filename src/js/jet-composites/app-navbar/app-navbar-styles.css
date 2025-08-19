@@ -1,0 +1,144 @@
+app-navbar:not(.oj-complete) {
+  visibility: hidden;
+}
+
+app-navbar {
+  min-height: auto;
+  width: auto;
+}
+
+app-navbar[hidden] {
+  display: none;
+}
+
+
+
+:root {
+  --color-red: #e60012;
+  --color-blue: #0b2b6b;
+  --color-white: #fff;
+  --color-gray: #efefef;
+  --color-gray-strong: #434242;
+  --color-aqua: #d6f0fa;
+}
+
+
+.modal-dialog.modal-dialog-slideout {
+  position: fixed;
+  margin: 0 -17px 0 0 !important;
+  width: 350px;
+  height: 100vh;
+  top: 0;
+  right: 0;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-out;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  z-index: 100000;
+}
+
+
+.modal.show .modal-dialog.modal-dialog-slideout {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+
+.modal-content.h-100 {
+  height: 100vh;
+  border-radius: 0;
+}
+
+
+.txt-cred {
+  color: #e60012;
+}
+
+.txt-gray-s {
+  color: var(--color-gray-strong);
+}
+
+.nav-link-red[aria-expanded="true"] .link-text {
+  color: #dc3545;
+  border-bottom: 2px solid #dc3545;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+a {
+  color: #434242 !important;
+}
+
+.sidebar-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 350px;
+  height: 100%;
+  background-color: white;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 1055;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-panel.show {
+  transform: translateX(0);
+}
+
+.custom-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(128, 128, 128, 0.4);
+  z-index: 1049;
+  display: none;
+}
+
+.carousel {
+  width: 25rem;
+  scroll-behavior: smooth;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 1rem;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-control {
+  position: absolute;
+  top: 0%;
+  z-index: 10;
+  background-color: rgba(148, 148, 148, 0.479);
+  border: none;
+  font-size: 2rem;
+  width: 4rem;
+  height: 100%;
+  line-height: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: rgb(206, 206, 206);
+  font-size: 5rem;
+}
+
+.carousel-control:hover {
+  background-color: rgba(117, 117, 117, 0.8);
+  color: white;
+}
+
+.carousel-control.left {
+  left: -15px;
+}
+
+.carousel-control.right {
+  right: -15px;
+}

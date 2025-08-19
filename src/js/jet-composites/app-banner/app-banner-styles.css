@@ -1,0 +1,97 @@
+/* This file is where css selectors for the component go.
+   There will be hard coded properties and properties controlled by variables, for example
+
+   app-banner .app-banner-value-text {
+   color: var(--app-banner-value-text-color);
+   display: inline-block;
+	 }
+*/
+
+app-banner:not(.oj-complete) {
+  visibility: hidden;
+}
+
+app-banner {
+  min-height: auto;
+  width: auto;
+}
+
+app-banner[hidden] {
+  display: none;
+}
+
+.sticky-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #ebebeb;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  z-index: 1050;
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutDown {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slideOutUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-up {
+  animation: slideInUp 0.5s ease-out forwards;
+}
+
+.slide-out-down {
+  animation: slideOutDown 0.5s ease-in forwards;
+}
+
+.slide-in-down {
+  animation: slideInDown 0.5s ease-out forwards;
+}
+
+.slide-out-up {
+  animation: slideOutUp 0.5s ease-in forwards;
+}
